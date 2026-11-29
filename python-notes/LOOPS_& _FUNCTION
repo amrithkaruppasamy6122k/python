@@ -1,0 +1,667 @@
+PYTHON LOOPS AND FUNCTIONS - COMPLETE NOTES
+============================================
+
+PART A: PYTHON LOOPS
+====================
+
+1. WHAT IS A LOOP ?
+------------------
+A loop repeats a block of code. It avoids writing the same statements again.
+Python has two main loops: for and while.
+
+2. THE for LOOP
+---------------
+A for loop iterates over items in an iterable such as a string, list, tuple,
+set, dictionary or range.
+
+Syntax:
+    for variable in sequence:
+        statements
+
+Example:
+    for i in range(5):
+        print(i)
+
+Output:
+    0
+    1
+    2
+    3
+    4
+
+3. THE range() FUNCTION
+-----------------------
+range() generates a sequence of integers. The stop value is excluded.
+
+Forms:
+    range(stop)
+    range(start, stop)
+    range(start, stop, step)
+
+Examples:
+    for i in range(5):       # 0 through 4
+        print(i)
+
+    for i in range(2, 6):    # 2 through 5
+        print(i)
+
+    for i in range(2, 11, 2):  # 2, 4, 6, 8, 10
+        print(i)
+
+    for i in range(5, 0, -1):   # counts backwards
+        print(i)
+
+Parameters:
+    start: first value; defaults to 0.
+    stop: stopping boundary; not included.
+    step: increment/decrement; defaults to 1.
+
+4. ITERATING OVER A STRING OR LIST
+----------------------------------
+String example:
+    word = "Python"
+    for letter in word:
+        print(letter)
+
+List example:
+    fruits = ["apple", "banana", "orange"]
+    for fruit in fruits:
+        print(fruit)
+
+5. THE while LOOP
+-----------------
+A while loop repeats as long as its condition is True.
+
+Syntax:
+    while condition:
+        statements
+
+Example:
+    count = 1
+    while count <= 5:
+        print(count)
+        count += 1
+
+Output:
+    1
+    2
+    3
+    4
+    5
+
+How it works:
+    1. count starts at 1.
+    2. Python checks count <= 5.
+    3. If True, it prints count.
+    4. count += 1 increases count by one.
+    5. When count becomes 6, the condition is False and the loop stops.
+
+IMPORTANT:
+    Update the variable used in the condition when necessary.
+    If the condition never becomes False, an infinite loop may occur.
+
+6. for LOOP vs while LOOP
+-------------------------
+Feature          | for loop                         | while loop
+-----------------|----------------------------------|-----------------------------
+Common use       | Iterate over an iterable         | Repeat while condition True
+Control          | Gets next item automatically     | Condition checked each time
+Typical example  | List, string, range              | Input checks, unknown repeats
+Stopping         | Iterable is exhausted            | Condition becomes False
+
+7. LOOP CONTROL STATEMENTS
+--------------------------
+break       - exits the nearest enclosing loop immediately.
+continue    - skips the rest of the current iteration.
+pass        - does nothing; acts as a placeholder.
+
+8. break STATEMENT
+------------------
+Example:
+    for i in range(1, 6):
+        if i == 4:
+            break
+        print(i)
+
+Output:
+    1
+    2
+    3
+
+When i becomes 4, break immediately terminates the loop.
+
+9. continue STATEMENT
+---------------------
+Example:
+    for i in range(1, 6):
+        if i == 3:
+            continue
+        print(i)
+
+Output:
+    1
+    2
+    4
+    5
+
+When i is 3, print(i) is skipped for that iteration.
+
+10. pass STATEMENT
+------------------
+pass is an empty statement. It is useful as a placeholder.
+
+Example:
+    for i in range(3):
+        pass
+
+Output:
+    No output
+
+11. NESTED LOOPS
+----------------
+A nested loop is a loop inside another loop. The inner loop completes all
+its iterations for each iteration of the outer loop.
+
+Example:
+    for i in range(1, 3):
+        for j in range(1, 4):
+            print(i, j)
+
+Output:
+    1 1
+    1 2
+    1 3
+    2 1
+    2 2
+    2 3
+
+12. PRACTICAL LOOP PROGRAMS
+---------------------------
+
+Program 1: Print numbers 1 to 10
+    for i in range(1, 11):
+        print(i)
+
+Program 2: Print even numbers from 1 to 20
+    for i in range(2, 21, 2):
+        print(i)
+
+Program 3: Sum of numbers from 1 to n
+    n = 5
+    total = 0
+    for i in range(1, n + 1):
+        total += i
+    print("Sum:", total)
+
+Output:
+    Sum: 15
+
+Program 4: Multiplication table
+    number = 5
+    for i in range(1, 11):
+        print(number, "x", i, "=", number * i)
+
+Program 5: Factorial using a loop
+    number = 5
+    factorial = 1
+    for i in range(1, number + 1):
+        factorial *= i
+    print("Factorial:", factorial)
+
+Output:
+    Factorial: 120
+
+Program 6: Count vowels in a word
+    word = "programming"
+    count = 0
+    for letter in word:
+        if letter.lower() in "aeiou":
+            count += 1
+    print("Vowels:", count)
+
+Output:
+    Vowels: 3
+
+Program 7: Countdown using while
+    count = 5
+    while count >= 1:
+        print(count)
+        count -= 1
+    print("Go!")
+
+Program 8: Ask until the correct password is entered
+    correct_password = "python123"
+    entered_password = ""
+
+    while entered_password != correct_password:
+        entered_password = input("Enter password: ")
+
+    print("Access granted")
+
+This is a basic learning example only. Real applications need secure
+authentication and must not store passwords as plain text.
+
+13. COMMON LOOP MISTAKES
+------------------------
+1. Forgetting the colon after for or while.
+2. Incorrect indentation inside the loop.
+3. Forgetting to update a while-loop counter.
+4. Forgetting that range() excludes its stop value.
+5. Using break when continue is intended, or vice versa.
+6. Creating an infinite loop unintentionally.
+
+14. LOOP QUICK REVISION
+-----------------------
+Keyword/function | Purpose
+-----------------|-----------------------------------------------
+for              | Iterates over items in an iterable
+while            | Repeats while a condition is True
+range()          | Generates a range of integers
+break            | Exits the nearest loop
+continue         | Skips to the next iteration
+pass             | Does nothing; placeholder statement
+
+
+PART B: PYTHON FUNCTIONS
+========================
+
+15. WHAT IS A FUNCTION?
+-----------------------
+A function is a reusable block of code that performs a particular task.
+Define it once and call it whenever needed.
+
+Benefits:
+    - Reuse code and reduce repetition.
+    - Organize a program into smaller tasks.
+    - Improve readability, testing and debugging.
+
+16. TYPES OF FUNCTIONS
+----------------------
+1. Built-in functions: supplied by Python, such as print(), input(), len(),
+   type(), int(), str(), sum(), max(), min() and range().
+2. User-defined functions: created by the programmer using def.
+3. Lambda functions: small anonymous functions created with lambda.
+
+17. DEFINING AND CALLING A FUNCTION
+-----------------------------------
+Syntax:
+    def function_name():
+        statements
+
+    function_name()
+
+Example:
+    def greet():
+        print("Hello, welcome to Python!")
+
+    greet()
+
+Output:
+    Hello, welcome to Python!
+
+def defines the function. greet() calls and executes it.
+
+18. PARAMETERS AND ARGUMENTS
+----------------------------
+A parameter is a variable in the function definition.
+An argument is the actual value passed when calling the function.
+
+Example:
+    def greet(name):
+        print("Hello", name)
+
+    greet("Amrith")
+
+Output:
+    Hello Amrith
+
+Here, name is the parameter and "Amrith" is the argument.
+
+19. MULTIPLE PARAMETERS
+-----------------------
+Example:
+    def add(a, b):
+        print(a + b)
+
+    add(10, 20)
+
+Output:
+    30
+
+20. THE return STATEMENT
+------------------------
+return sends a result back to the caller and ends that function call.
+
+Example:
+    def add(a, b):
+        result = a + b
+        return result
+
+    answer = add(10, 20)
+    print(answer)
+
+Output:
+    30
+
+21. print() vs return
+---------------------
+print()                         | return
+--------------------------------|----------------------------------
+Displays information            | Sends a value back to the caller
+Useful for messages/output      | Useful for calculations and reuse
+Does not return the displayed   | Returns the specified value
+value to the caller             | from the function
+
+Example:
+    def first():
+        print(10)
+
+    def second():
+        return 10
+
+    result1 = first()
+    result2 = second()
+    print(result1)
+    print(result2)
+
+Output:
+    10
+    None
+    10
+
+A function without an explicit return value returns None.
+
+22. DEFAULT PARAMETERS
+----------------------
+A default parameter has a value used when the caller does not supply one.
+
+Example:
+    def greet(name="Friend"):
+        print("Hello", name)
+
+    greet()
+    greet("Anu")
+
+Output:
+    Hello Friend
+    Hello Anu
+
+23. POSITIONAL ARGUMENTS
+------------------------
+Arguments are matched to parameters according to their position.
+
+Example:
+    def student(name, age):
+        print(name, age)
+
+    student("Ravi", 20)
+
+Output:
+    Ravi 20
+
+24. KEYWORD ARGUMENTS
+---------------------
+Keyword arguments specify parameter names in the function call.
+Their order can differ from the definition.
+
+Example:
+    def student(name, age):
+        print("Name:", name)
+        print("Age:", age)
+
+    student(age=20, name="Ravi")
+
+Output:
+    Name: Ravi
+    Age: 20
+
+25. VARIABLE-LENGTH ARGUMENTS: *args
+------------------------------------
+*args allows a function to accept any number of positional arguments.
+Inside the function, args is a tuple.
+
+Example:
+    def add_numbers(*numbers):
+        total = 0
+        for number in numbers:
+            total += number
+        return total
+
+    print(add_numbers(10, 20))
+    print(add_numbers(10, 20, 30, 40))
+
+Output:
+    30
+    100
+
+26. VARIABLE-LENGTH KEYWORD ARGUMENTS: **kwargs
+-----------------------------------------------
+**kwargs allows a function to accept any number of keyword arguments.
+Inside the function, kwargs is a dictionary.
+
+Example:
+    def show_details(**details):
+        for key, value in details.items():
+            print(key, ":", value)
+
+    show_details(name="Ravi", age=20, city="Chennai")
+
+Output:
+    name : Ravi
+    age : 20
+    city : Chennai
+
+27. LAMBDA FUNCTIONS
+--------------------
+A lambda function is a small anonymous function containing one expression.
+
+Syntax:
+    lambda parameters: expression
+
+Example:
+    square = lambda x: x * x
+    print(square(5))
+
+Output:
+    25
+
+Another example:
+    add = lambda a, b: a + b
+    print(add(10, 20))
+
+Output:
+    30
+
+Use lambda for short expressions. Use def for more complex logic.
+
+28. VARIABLE SCOPE: LOCAL AND GLOBAL
+------------------------------------
+Scope describes where a variable can be accessed.
+
+Local variable:
+    Created inside a function and normally accessible only there.
+
+Global variable:
+    Created outside functions and accessible throughout the module.
+
+Example:
+    message = "Global variable"
+
+    def show_message():
+        local_message = "Local variable"
+        print(message)
+        print(local_message)
+
+    show_message()
+
+Output:
+    Global variable
+    Local variable
+
+The global keyword:
+    Use global when assigning to a global variable inside a function.
+    Avoid changing global state unnecessarily.
+
+Example:
+    count = 0
+
+    def increase():
+        global count
+        count += 1
+
+    increase()
+    print(count)
+
+Output:
+    1
+
+29. DOCSTRINGS
+--------------
+A docstring describes what a function does. It is placed at the beginning
+of the function body.
+
+Example:
+    def square(number):
+        """Return the square of a number."""
+        return number * number
+
+    print(square(4))
+    print(square.__doc__)
+
+Output:
+    16
+    Return the square of a number.
+
+30. RECURSION
+-------------
+Recursion occurs when a function calls itself.
+A recursive function needs a base case to stop the repeated calls.
+
+Example: Factorial using recursion
+    def factorial(n):
+        if n == 0 or n == 1:
+            return 1
+        return n * factorial(n - 1)
+
+    print(factorial(5))
+
+Output:
+    120
+
+The base case (n == 0 or n == 1) stops the recursion.
+
+31. PRACTICAL FUNCTION PROGRAMS
+-------------------------------
+
+Program 1: Greeting
+    def greet(name):
+        print("Hello", name)
+
+    greet("Kumar")
+
+Output:
+    Hello Kumar
+
+Program 2: Add two numbers
+    def add(a, b):
+        return a + b
+
+    print(add(15, 25))
+
+Output:
+    40
+
+Program 3: Check even or odd
+    def check_even_odd(number):
+        if number % 2 == 0:
+            return "Even"
+        return "Odd"
+
+    print(check_even_odd(8))
+    print(check_even_odd(7))
+
+Output:
+    Even
+    Odd
+
+Program 4: Largest of three numbers
+    def largest(a, b, c):
+        if a >= b and a >= c:
+            return a
+        elif b >= a and b >= c:
+            return b
+        else:
+            return c
+
+    print(largest(10, 25, 15))
+
+Output:
+    25
+
+Program 5: Factorial using a loop inside a function
+    def factorial(number):
+        result = 1
+        for i in range(1, number + 1):
+            result *= i
+        return result
+
+    print(factorial(5))
+
+Output:
+    120
+
+Program 6: Celsius to Fahrenheit
+    def celsius_to_fahrenheit(celsius):
+        return (celsius * 9 / 5) + 32
+
+    print(celsius_to_fahrenheit(25))
+
+Output:
+    77.0
+
+Program 7: Check whether a number is prime
+    def is_prime(number):
+        if number < 2:
+            return False
+
+        for i in range(2, int(number ** 0.5) + 1):
+            if number % i == 0:
+                return False
+
+        return True
+
+    print(is_prime(7))
+    print(is_prime(10))
+
+Output:
+    True
+    False
+
+32. COMMON FUNCTION MISTAKES
+----------------------------
+1. Defining a function but forgetting to call it.
+2. Calling a function without required arguments.
+3. Using print() when the caller needs a returned value.
+4. Forgetting the colon after the def line.
+5. Incorrect indentation in the function body.
+6. Trying to use a local variable outside its function.
+7. Writing recursion without a base case.
+8. Putting a required parameter after a default parameter.
+
+33. FUNCTION QUICK REVISION
+---------------------------
+Term/syntax       | Meaning
+------------------|-----------------------------------------------
+def               | Defines a function
+function_name()   | Calls a function
+parameter         | Variable in a function definition
+argument          | Value passed to a function
+return            | Sends a result back to the caller
+default parameter | Value used when an argument is omitted
+*args             | Extra positional arguments, collected in a tuple
+**kwargs          | Extra keyword arguments, collected in a dictionary
+lambda            | Creates a small anonymous function
+local variable    | Variable defined inside a function
+global variable   | Variable defined outside functions
+recursion         | A function calling itself
+docstring         | Documentation describing a function
